@@ -1,6 +1,7 @@
 SRC_DIR ?= ./
 OBJ_DIR ?= ./
-SOURCES ?= $(wildcard *.c *.S src/*.c)OBJECTS ?= $(addsuffix .o, $(basename $(notdir $(SOURCES))))
+SOURCES ?= $(wildcard *.c *.S src/*.c)
+OBJECTS ?= $(addsuffix .o, $(basename $(notdir $(SOURCES))))
 LINKER ?= $(SRC_DIR)/dtekv-script.lds
 
 TOOLCHAIN ?= riscv32-unknown-elf-
