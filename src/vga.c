@@ -25,7 +25,9 @@ void vga_fill_rect(int x, int y, int w, int h, unsigned char color) {
   int y1 = y + h > SCREEN_H ? SCREEN_H : y + h;
   if (x0 >= x1 || y0 >= y1) return;            /* inget syns */
 
-  
+
+  /* row pekar på början av den första raden i rektangeln, inre loop fyller pixel för pixel
+  row += SCREEN_W hoppar 320byte, en rad ner. */
   volatile unsigned char *row = draw_buf + y0 * SCREEN_W;
   for (int r = y0; r < y1; r++) {
 #if VGA_WORD_WRITES
@@ -44,10 +46,14 @@ void vga_fill_rect(int x, int y, int w, int h, unsigned char color) {
   }
 }
 
+/* hela skärmen är bara en stor rektangel */
 void vga_clear(unsigned char color) {
   vga_fill_rect(0, 0, SCREEN_W, SCREEN_H, color);
 }
 
+
+/* Två buffertar för att allt ritas, dubbelbuffrint,
+skärmen visar främre buffert, nästa ritas i den bakre */
 void vga_init(void) {
 #if VGA_DOUBLE_BUFFER
   unsigned int front = *DMA_BUFFER;
@@ -63,7 +69,7 @@ void vga_init(void) {
 #endif
 }
 
-/* Visar det vi ritat: byter främre och bakre buffert vid nästa bildskifte. */
+/* Visar det vi ritat,vbyter främre och bakre buffert vid nästa bildskifte. */
 void vga_swap(void) {
 #if VGA_DOUBLE_BUFFER
   *DMA_BUFFER = 1;                                       /* begär bytet */
@@ -72,5 +78,5 @@ void vga_swap(void) {
 #endif
 }
 
-/* Skärmen som text via UART (steg 3, valfritt). */
+/* Skärmen som text via UART */
 void vga_dump_ascii(void) {}
