@@ -37,10 +37,11 @@ int main(void) {
 
     print_game(-1, &g);                 /* startläget, före första frame */
 
-    for (int frame = 0; frame < 120; frame++) {
-        Input in = {0};                 /* alla knappar släppta */
-        in.start = (frame == 0);        /* SW9 slås om i frame 0: starta */
-        game_update(&g, &in);
+      for (int frame = 0; frame < 120; frame++) {
+        Input in = {0};
+        in.jump  = (frame == 10);       /* hoppa en gång */
+        in.right = (frame >= 60);       /* gå höger från frame 60 */
+        physics_update(&g, &in);
         print_game(frame, &g);
     }
     return 0;
