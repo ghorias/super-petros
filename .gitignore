@@ -1,0 +1,6 @@
+*.o
+*.elf
+*.bin
+*.elf.txt
+.DS_Store
+tools
