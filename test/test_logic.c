@@ -1,6 +1,6 @@
 /* test/test_logic.c - testprogram för logiken, körs på datorn, inte på kortet.
  * Författare: Mikael Edvardsen Blomé
- * Grundstrukturen började som ett förslag från Claude (AI). */
+ */
 
 #include <stdio.h>
 #include "game.h"
@@ -28,6 +28,13 @@ int main(void) {
     Game g = {0};
 
     game_init(&g);
+    level_load(&g);   /* tillfälligt, tills game_init anropar level_load */
+    for (int i = 0; i < g.num_platforms; i++)
+        printf("plattform %d: %d %d %d %d\n", i, g.platforms[i].x, g.platforms[i].y,
+               g.platforms[i].w, g.platforms[i].h);
+    for (int i = 0; i < g.num_coins; i++)
+        printf("mynt %d: %d %d\n", i, g.coins[i].rect.x, g.coins[i].rect.y);
+
     print_game(-1, &g);                 /* startläget, före första frame */
 
     for (int frame = 0; frame < 120; frame++) {
