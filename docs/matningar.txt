@@ -1,0 +1,123 @@
+Super Petros – prestandamätningar på DTEK-V-kortet
+Benchmarkläge (SW8): 600 frames med inspelad inmatning, update och render mätta var för sig.
+Värdena är summor över 600 frames. Budget för 60 FPS: 30 MHz / 60 = 500 000 cykler per frame.
+FPS-max = 30 000 000 / (cykler per frame), bara för den delen.
+
+## Variant A (-O0, 1 pixel per skrivning)
+
+=== update ===
+cykler:         1654759
+instruktioner:  377190
+minnesinstr:    224064
+I-cachemissar:  21221
+D-cachemissar:  7312
+I-cachestall:   811453
+D-cachestall:   541651
+hazardstall:    187507
+ALU-stall:      0
+Härlett: cykler/frame=2758  IPC=0.228  minnesinstr/instr=59.4%  I-missgrad=5.63%  D-missgrad=3.26%  I-stall=49.0%  D-stall=32.7%  hazard=11.3%  ALU=0.0%  FPS-max=10877.7
+
+=== render ===
+cykler:         1011035927
+instruktioner:  529299626
+minnesinstr:    384670768
+I-cachemissar:  25261
+D-cachemissar:  8397
+I-cachestall:   968528
+D-cachestall:   97700129
+hazardstall:    383838417
+ALU-stall:      0
+Härlett: cykler/frame=1685060  IPC=0.524  minnesinstr/instr=72.7%  I-missgrad=0.00%  D-missgrad=0.00%  I-stall=0.1%  D-stall=9.7%  hazard=38.0%  ALU=0.0%  FPS-max=17.8
+
+
+## Variant B (-O3, 1 pixel per skrivning)
+
+=== update ===
+cykler:         997875
+instruktioner:  163991
+minnesinstr:    67707
+I-cachemissar:  15919
+D-cachemissar:  4884
+I-cachestall:   616922
+D-cachestall:   299873
+hazardstall:    12778
+ALU-stall:      0
+Härlett: cykler/frame=1663  IPC=0.164  minnesinstr/instr=41.3%  I-missgrad=9.71%  D-missgrad=7.21%  I-stall=61.8%  D-stall=30.1%  hazard=1.3%  ALU=0.0%  FPS-max=18038.3
+
+=== render ===
+cykler:         302164405
+instruktioner:  145983146
+minnesinstr:    47871704
+I-cachemissar:  20223
+D-cachemissar:  1555763
+I-cachestall:   751268
+D-cachestall:   155619594
+hazardstall:    28571
+ALU-stall:      0
+Härlett: cykler/frame=503607  IPC=0.483  minnesinstr/instr=32.8%  I-missgrad=0.01%  D-missgrad=3.25%  I-stall=0.2%  D-stall=51.5%  hazard=0.0%  ALU=0.0%  FPS-max=59.6
+
+
+## Variant C (-O0, 4 pixlar per skrivning)
+
+=== update ===
+cykler:         1762332
+instruktioner:  376988
+minnesinstr:    223992
+I-cachemissar:  23615
+D-cachemissar:  7881
+I-cachestall:   882879
+D-cachestall:   563472
+hazardstall:    236466
+ALU-stall:      0
+Härlett: cykler/frame=2937  IPC=0.214  minnesinstr/instr=59.4%  I-missgrad=6.26%  D-missgrad=3.52%  I-stall=50.1%  D-stall=32.0%  hazard=13.4%  ALU=0.0%  FPS-max=10213.7
+
+=== render ===
+cykler:         287998812
+instruktioner:  151017307
+minnesinstr:    99505656
+I-cachemissar:  26915
+D-cachemissar:  8017
+I-cachestall:   1062372
+D-cachestall:   26329439
+hazardstall:    134049672
+ALU-stall:      0
+Härlett: cykler/frame=479998  IPC=0.524  minnesinstr/instr=65.9%  I-missgrad=0.02%  D-missgrad=0.01%  I-stall=0.4%  D-stall=9.1%  hazard=46.5%  ALU=0.0%  FPS-max=62.5
+
+
+## Variant D (-O3, 4 pixlar per skrivning)
+
+=== update ===
+cykler:         980978
+instruktioner:  164077
+minnesinstr:    67771
+I-cachemissar:  15743
+D-cachemissar:  4413
+I-cachestall:   599409
+D-cachestall:   291259
+hazardstall:    12775
+ALU-stall:      0
+Härlett: cykler/frame=1635  IPC=0.167  minnesinstr/instr=41.3%  I-missgrad=9.59%  D-missgrad=6.51%  I-stall=61.1%  D-stall=29.7%  hazard=1.3%  ALU=0.0%  FPS-max=18349.0
+
+=== render ===
+cykler:         124051355
+instruktioner:  37794048
+minnesinstr:    12055120
+I-cachemissar:  15550
+D-cachemissar:  1552504
+I-cachestall:   568378
+D-cachestall:   85809916
+hazardstall:    26193
+ALU-stall:      0
+Härlett: cykler/frame=206752  IPC=0.305  minnesinstr/instr=31.9%  I-missgrad=0.04%  D-missgrad=12.88%  I-stall=0.5%  D-stall=69.2%  hazard=0.0%  ALU=0.0%  FPS-max=145.1
+
+
+## Sammanfattning: render, cykler per frame (budget 500 000)
+
+Variant                          Cykler/frame   IPC    D-stall  Hazard
+A -O0, 1 pixel per skrivning        1 685 060   0.524   9.7%    38.0%
+B -O3, 1 pixel per skrivning          503 607   0.483  51.5%     0.0%
+C -O0, 4 pixlar per skrivning         479 998   0.524   9.1%    46.5%
+D -O3, 4 pixlar per skrivning         206 752   0.305  69.2%     0.0%
+
+Uppsnabbning render: B mot A 3.35x, C mot A 3.51x, D mot B 2.44x, D mot A 8.15x.
+

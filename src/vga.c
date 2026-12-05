@@ -12,7 +12,7 @@
 #define DMA_STATUS     ((volatile unsigned int *) 0x0400010C)  /* bit 0 = 1 medan bytet pågår */
 
 #define VGA_DOUBLE_BUFFER 1   /* 0 = rita direkt på skärmen (om emulatorn inte klarar byte) */
-#define VGA_WORD_WRITES   0   /* 0 = en pixel per skrivning, 1 = fyra pixlar per skrivning */
+#define VGA_WORD_WRITES   1   /* 0 = en pixel per skrivning, 1 = fyra pixlar per skrivning */
 
 static volatile unsigned char *draw_buf;   /* bufferten som vi ritar i just nu */
 
