@@ -4,3 +4,4 @@
 *.elf.txt
 .DS_Store
 tools
+test_logic

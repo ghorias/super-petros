@@ -1,0 +1,40 @@
+/* test/test_logic.c - testprogram för logiken, körs på datorn, inte på kortet.
+ * Författare: Mikael Edvardsen Blomé
+ * Grundstrukturen började som ett förslag från Claude (AI). */
+
+#include <stdio.h>
+#include "game.h"
+
+/* Gör om state till text för utskriften */
+static const char *state_name(GameState s) {
+    switch (s) {
+    case STATE_START:   return "START";
+    case STATE_PLAYING: return "PLAYING";
+    case STATE_WIN:     return "WIN";
+    case STATE_LOSE:    return "LOSE";
+    }
+    return "?";
+}
+
+/* Skriver ut en rad med Petros läge (position i pixlar) */
+static void print_game(int frame, const Game *g) {
+    printf("frame %4d  %-7s  x=%3d y=%3d  vx=%5d vy=%5d  ground=%d  mynt=%d\n",
+           frame, state_name(g->state),
+           FROM_FP(g->player.x), FROM_FP(g->player.y),
+           g->player.vx, g->player.vy, g->player.on_ground, g->coins_taken);
+}
+
+int main(void) {
+    Game g = {0};
+
+    game_init(&g);
+    print_game(-1, &g);                 /* startläget, före första frame */
+
+    for (int frame = 0; frame < 120; frame++) {
+        Input in = {0};                 /* alla knappar släppta */
+        in.start = (frame == 0);        /* SW9 slås om i frame 0: starta */
+        game_update(&g, &in);
+        print_game(frame, &g);
+    }
+    return 0;
+}
