@@ -24,6 +24,27 @@ static void print_game(int frame, const Game *g) {
            g->player.vx, g->player.vy, g->player.on_ground, g->coins_taken);
 }
 
+
+/* Inspelad körning från planen: {startframe, left, right, jump} */
+static const int script[][4] = {
+    {   0, 0, 1, 0 }, {  48, 0, 1, 1 }, { 108, 0, 1, 1 }, { 162, 1, 0, 0 },
+    { 186, 1, 0, 1 }, { 252, 1, 0, 1 }, { 300, 1, 0, 1 }, { 312, 0, 1, 0 },
+    { 348, 0, 1, 1 }, { 408, 0, 1, 1 },
+};
+#define SCRIPT_ROWS (int)(sizeof(script) / sizeof(script[0]))
+
+/* Raden som gäller för en frame; jump bara på själva startframen */
+static void script_input(int frame, Input *in) {
+    for (int r = 0; r < SCRIPT_ROWS; r++) {
+        if (script[r][0] <= frame) {
+            in->left  = script[r][1];
+            in->right = script[r][2];
+            in->jump  = script[r][3] && script[r][0] == frame;
+        }
+    }
+}
+
+
 int main(void) {
     Game g = {0};
 
@@ -37,12 +58,16 @@ int main(void) {
 
     print_game(-1, &g);                 /* startläget, före första frame */
 
-      for (int frame = 0; frame < 120; frame++) {
+            for (int frame = 0; frame < 4000; frame++) {
         Input in = {0};
-        in.jump  = (frame == 10);       /* hoppa en gång */
-        in.right = (frame >= 60);       /* gå höger från frame 60 */
-        physics_update(&g, &in);
-        print_game(frame, &g);
+        in.start = (frame == 0);
+        if (frame > 0) script_input(frame - 1, &in);   /* spelet börjar frame 1 */
+        int coins_before = g.coins_taken;
+        GameState before = g.state;
+        game_update(&g, &in);
+        if (g.state != before || g.coins_taken != coins_before)
+            print_game(frame, &g);
+        if (g.state == STATE_WIN || g.state == STATE_LOSE) break;
     }
     return 0;
 }
