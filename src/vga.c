@@ -72,9 +72,12 @@ void vga_init(void) {
 /* Visar det vi ritat,vbyter främre och bakre buffert vid nästa bildskifte. */
 void vga_swap(void) {
 #if VGA_DOUBLE_BUFFER
+  unsigned int drawn = (unsigned int) draw_buf;          /* bilden vi just ritat */
   *DMA_BUFFER = 1;                                       /* begär bytet */
-  for (int i = 0; i < 2000000 && (*DMA_STATUS & 1); i++) ;   /* vänta, men aldrig för evigt */
-  draw_buf = (volatile unsigned char *) *DMA_BACKBUFFER; /* nästa bild ritas i den nya bakre */
+  for (int i = 0; i < 2000000 && *DMA_BUFFER != drawn; i++) ;  /* vänta tills registret bytt */
+  for (int i = 0; i < 2000000 && (*DMA_STATUS & 1); i++) ;     /* och tills bytet är helt klart */
+  draw_buf = (volatile unsigned char *)
+             (drawn == VGA_BUFFER0 ? VGA_BUFFER1 : VGA_BUFFER0); /* rita i den andra */
 #endif
 }
 
